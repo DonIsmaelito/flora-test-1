@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Antibiotic Stewardship Assistant</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🧬</span>
+          <span class="name">Antibiotic Stewardship Agent</span>
+        </div>
+        <div class="top-actions">
+          <span id="version" class="pill" title="App version">v0.1.0</span>
+          <button
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            ☾
+          </button>
+        </div>
+      </nav>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <h2>Quick cases</h2>
+          <div class="chips" aria-label="Quick prompts">
+            <button
+              class="chip"
+              data-prompt="25F, dysuria, afebrile, no flank pain, non-pregnant"
+            >
+              UTI (uncomplicated)
+            </button>
+            <button
+              class="chip"
+              data-prompt="35M, sore throat, fever, tender anterior nodes; no cough"
+            >
+              Strep throat
+            </button>
+            <button
+              class="chip"
+              data-prompt="40F, erythematous warm non-purulent shin rash; low fever; no abscess"
+            >
+              Cellulitis (mild)
+            </button>
+            <button
+              class="chip"
+              data-prompt="30M, purulent nasal discharge >10 days, facial pressure; afebrile"
+            >
+              Sinusitis
+            </button>
+            <button
+              class="chip"
+              data-prompt="6Y, ear pain, fever 38.3C, bulging TM on otoscopy"
+            >
+              Otitis media
+            </button>
+          </div>
+          <p class="note">Demo/testing only — not medical advice.</p>
+        </aside>
+
+        <section class="chat-panel">
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <form id="composer" class="composer">
+            <textarea
+              id="input"
+              rows="3"
+              placeholder="Brief case: age/sex, key symptoms, vitals/red flags, relevant history"
+              aria-label="Describe the case"
+            ></textarea>
+            <div class="actions">
+              <button id="send" type="submit">Send</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
